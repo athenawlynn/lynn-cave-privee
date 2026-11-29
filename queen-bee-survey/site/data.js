@@ -201,7 +201,7 @@ window.VOLUNTEER = [
   ]},
   { group: "Invitations & registration", items: [
     { key: "v-invlist", label: "Invitation list & club contacts", due: "Dec 24", lead: "Lynnie holds club contacts" },
-    { key: "v-applist", label: "Club app listing", due: "Dec 24", covers: "Ask Derek to list the event in the club app." },
+    { key: "v-applist", label: "Club app listing", due: "Dec 24", covers: "Work with Derek & Angela to launch event collateral in Scrollbook & ForeTees." },
     { key: "v-invite", label: "Invitation with RSVP deadline", due: "Dec 24", covers: "Write and send the invitation." },
     { key: "v-rsvp", label: "RSVPs, payments, cancellations & waitlist", due: "Jan 7" },
     { key: "v-details", label: "Player details", due: "Jan 21", covers: "Names, home clubs, handicaps and dietary needs." },
@@ -217,7 +217,7 @@ window.VOLUNTEER = [
     { key: "v-menu", label: "Menu suggestions to F&B", due: "Jan 7", covers: "Breakfast, luncheon, desserts and signature drinks, plus meal and awards timing with clubhouse staff." }
   ]},
   { group: "Gifts, prizes & games", items: [
-    { key: "v-gifts", label: "Gift sourcing", due: "Jan 7", covers: "Choose and order the guest gifts." },
+    { key: "v-gifts", label: "Gift sourcing", due: "Jan 7", covers: "Help staff to select and source guest gifts." },
     { key: "v-awards", label: "Awards & prizes", due: "Jan 28", covers: "Source prizes, assemble welcome bags and label awards." },
     { key: "v-games", label: "Games, entertainment & golf competitions", due: "Jan 7", covers: "To be decided with the golf shop: on-course contests, supplies and helpers." }
   ]},
