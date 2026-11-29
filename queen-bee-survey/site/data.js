@@ -190,30 +190,56 @@ window.CATEGORIES = [
   ]}
 ];
 
-// Part 2: creative segments to volunteer for, as [label, detail?] (the open checklist tasks are added after these).
-window.SEGMENTS = [
-  ["Gift sourcing"],
-  ["Floral centerpieces", "Planning with Michelle"],
-  ["Table settings & linens", "Planning with Michelle"],
-  ["Entrance table", "Planning and organization"],
-  ["Welcome display", "Planning with Michelle"],
-  ["Course decorations & tee signs"],
-  ["Breakfast & refreshments", "Suggestions to F&B"],
-  ["Luncheon menu", "Suggestions to F&B"],
-  ["Desserts & signature drinks", "Suggestions to F&B"],
-  ["Awards & prizes", "Planning and sourcing"],
-  ["Games & entertainment", "To be decided"],
-  ["Golf competitions", "To be decided"],
-  ["Internal flyer", "Plan and design"],
-  ["External flyer", "Plan and design"],
-  ["Program booklet", "Plan and design"],
-  ["Registration & name badges", "Plan and design"],
-  ["Event-day setup"]
+// Part 2: one combined volunteer list. Keys are fixed ids so saved answers never shift.
+// "covers" lists the checklist tasks each item replaces.
+window.VOLUNTEER = [
+  { group: "Print & design", items: [
+    { key: "v-flyer-int", label: "Internal flyer", due: "Dec 24", covers: "Plan and design the flyer for Eastpointe members." },
+    { key: "v-flyer-ext", label: "External flyer", due: "Dec 24", covers: "Plan and design the flyer for visiting clubs." },
+    { key: "v-booklet", label: "Program booklet", due: "Jan 21", covers: "Plan and design the souvenir program." },
+    { key: "v-reg", label: "Registration packets & name badges", due: "Jan 28", covers: "Check-in list, name tags and welcome table supplies." }
+  ]},
+  { group: "Invitations & registration", items: [
+    { key: "v-invlist", label: "Invitation list & club contacts", due: "Dec 24", lead: "Lynnie holds club contacts" },
+    { key: "v-applist", label: "Club app listing", due: "Dec 24", covers: "Ask Derek to list the event in the club app." },
+    { key: "v-invite", label: "Invitation with RSVP deadline", due: "Dec 24", covers: "Write and send the invitation." },
+    { key: "v-rsvp", label: "RSVPs, payments, cancellations & waitlist", due: "Jan 7" },
+    { key: "v-details", label: "Player details", due: "Jan 21", covers: "Names, home clubs, handicaps and dietary needs." },
+    { key: "v-arrival", label: "Arrival instructions & dress-code email", due: "Jan 28", covers: "Arrival details, dress code and day-of contact." }
+  ]},
+  { group: "Décor (planning with Michelle)", items: [
+    { key: "v-floral", label: "Floral centerpieces" },
+    { key: "v-tables", label: "Table settings, linens & seating plan", due: "Jan 21", covers: "Seating, table décor and signs." },
+    { key: "v-entrance", label: "Entrance table & welcome display", covers: "Planning and organization of the entrance and welcome display." },
+    { key: "v-course", label: "Course decorations & tee signs" }
+  ]},
+  { group: "Food & drink", items: [
+    { key: "v-menu", label: "Menu suggestions to F&B", due: "Jan 7", covers: "Breakfast, luncheon, desserts and signature drinks, plus meal and awards timing with clubhouse staff." }
+  ]},
+  { group: "Gifts, prizes & games", items: [
+    { key: "v-gifts", label: "Gift sourcing", due: "Jan 7", covers: "Choose and order the guest gifts." },
+    { key: "v-awards", label: "Awards & prizes", due: "Jan 28", covers: "Source prizes, assemble welcome bags and label awards." },
+    { key: "v-games", label: "Games, entertainment & golf competitions", due: "Jan 7", covers: "To be decided with the golf shop: on-course contests, supplies and helpers." }
+  ]},
+  { group: "Budget", items: [
+    { key: "v-budget", label: "Budget & entry fee", due: "Dec 10", covers: "With Derek: budget, entry fee, player cap and what the fee covers." }
+  ]},
+  { group: "Event day & follow-up", items: [
+    { key: "v-eventday", label: "Event-day setup, greeters & check-in", due: "Feb 4", covers: "Parking and bag-drop directions, greeters and check-in helpers, welcoming guests." },
+    { key: "v-announce", label: "Announcements, contests & photos", due: "Feb 4" },
+    { key: "v-awardspres", label: "Awards presentation", due: "Feb 4", covers: "Confirm results with the golf shop and present awards." },
+    { key: "v-thanks", label: "Thank-you notes", due: "Feb 11", covers: "Thank visiting players, volunteers and staff." },
+    { key: "v-wrapup", label: "Results, photos & cost wrap-up", due: "Feb 11", covers: "Share results and photos, reconcile costs and note changes for next year." }
+  ]}
 ];
 
-// Checklist tasks left out of Part 2, and suggested leads not shown.
-window.HIDE_TASKS = ["Choose the event schedule and decide on a theme, if desired"];
-window.HIDE_LEADS = ["Registration lead", "Food & décor lead", "Prizes lead", "Committee chair"];
+// Handled by the golf shop and clubhouse: shown for information, no sign-up.
+window.STAFF_TASKS = [
+  "Golf format, start time, flights and scoring",
+  "Pairings, starting holes and cart assignments",
+  "Weather delay and cancellation communications",
+  "Final guest count and dietary needs to the clubhouse"
+];
 
 window.ROLES = ["Lead", "Help", "Pass"];
 

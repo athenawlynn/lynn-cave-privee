@@ -10,13 +10,10 @@
   const blank = (name) => ({ name, votes: {}, roles: {}, note: "", voteDone: false, roleDone: false });
 
   // Part 2 items: creative segments, then every open checklist task.
-  const ITEMS = [
-    ...window.SEGMENTS.map(([s, d], i) => ({ key: "s-" + i, label: s, meta: d, group: "Creative segments" })),
-    ...window.CHECKLIST.map((t, i) => ({ t, i })).filter(({ t }) => t.status !== "Done" && !window.HIDE_TASKS.includes(t.task)).map(({ t, i }) => ({
-      key: "t-" + i, label: t.task, group: "Checklist · " + t.area,
-      meta: ["Due " + t.due, t.timing, t.lead && !window.HIDE_LEADS.includes(t.lead) && "Suggested lead: " + t.lead].filter(Boolean).join(" · "), note: t.note
-    }))
-  ];
+  const ITEMS = window.VOLUNTEER.flatMap((g) => g.items.map((x) => ({
+    key: x.key, label: x.label, group: g.group, note: x.covers || "",
+    meta: [x.due && "Due " + x.due, x.lead && "Suggested lead: " + x.lead].filter(Boolean).join(" · ")
+  })));
 
   let all = Object.fromEntries(V.map((n) => [n, null]));
   let me = null; try { me = localStorage.getItem("qb-voter"); } catch {}
@@ -71,9 +68,10 @@
     const b = me ? mine() : blank("");
     const groups = [...new Set(ITEMS.map((x) => x.group))];
     $("segments").innerHTML = groups.map((g) => `<div class="vgroup"><h4>${esc(g)}</h4>${ITEMS.filter((x) => x.group === g).map((x) => `
-      <div class="vrow"><div><div class="task">${esc(x.label)}</div>${x.meta ? `<div class="meta">${esc(x.meta)}${x.note ? "<br>" + esc(x.note) : ""}</div>` : ""}</div>
+      <div class="vrow"><div><div class="task">${esc(x.label)}</div>${x.meta || x.note ? `<div class="meta">${[x.note, x.meta].filter(Boolean).map(esc).join("<br>")}</div>` : ""}</div>
       <div class="roles" role="radiogroup" aria-label="Your role for ${esc(x.label)}">${ROLES.map((r) => `<label class="role" title="${ROLE_TIPS[r]}"><input type="radio" name="r-${x.key}" value="${r}" data-r="${x.key}" ${b.roles[x.key] === r ? "checked" : ""}><span>${r}</span></label>`).join("")}</div>
-      <div class="others" data-others="${x.key}"></div></div>`).join("")}</div>`).join("");
+      <div class="others" data-others="${x.key}"></div></div>`).join("")}</div>`).join("") +
+      `<div class="vgroup staff"><h4>Handled by the golf shop and clubhouse</h4><p class="meta" style="margin:0 0 6px">No sign-up needed. Listed so we know they're covered.</p><ul>${window.STAFF_TASKS.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>`;
     updateOthers();
   }
   function updateOthers() {
