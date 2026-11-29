@@ -211,7 +211,7 @@ window.VOLUNTEER = [
     { key: "v-floral", label: "Floral centerpieces" },
     { key: "v-tables", label: "Table settings, linens & seating plan", due: "Jan 21", covers: "Seating, table décor and signs." },
     { key: "v-entrance", label: "Entrance table & welcome display", covers: "Planning and organization of the entrance and welcome display." },
-    { key: "v-course", label: "Course decorations & tee signs" }
+    { key: "v-course", label: "Course decorations & tee signs", covers: "Support and provide direction to staff for implementation." }
   ]},
   { group: "Food & drink", items: [
     { key: "v-menu", label: "Menu suggestions to F&B", due: "Jan 7", covers: "Breakfast, luncheon, desserts and signature drinks, plus meal and awards timing with clubhouse staff." }
