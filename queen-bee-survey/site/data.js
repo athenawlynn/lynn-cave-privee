@@ -201,7 +201,7 @@ window.VOLUNTEER = [
   ]},
   { group: "Invitations & registration", items: [
     { key: "v-invlist", label: "Invitation list & club contacts", due: "Dec 24", lead: "Lynnie holds club contacts" },
-    { key: "v-applist", label: "Club app listing", due: "Dec 24", covers: "Work with Derek & Angela to launch event collateral in Scrollbook & ForeTees." },
+    { key: "v-applist", label: "Event launch in Scrollbook & ForeTees", due: "Dec 24", covers: "Work with Derek & Angela to launch event collateral in Scrollbook & ForeTees." },
     { key: "v-invite", label: "Invitation with RSVP deadline", due: "Dec 24", covers: "Write and send the invitation." },
     { key: "v-rsvp", label: "RSVPs, payments, cancellations & waitlist", due: "Jan 7" },
     { key: "v-details", label: "Player details", due: "Jan 21", covers: "Names, home clubs, handicaps and dietary needs." },
