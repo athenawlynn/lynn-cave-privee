@@ -10,8 +10,7 @@ window.CHAPTERS = [
   { id: "decor", title: "Welcome & décor", blurb: "Arrival, the photo station and the luncheon room." },
   { id: "course", title: "On the course", blurb: "Carts, tee signs, contests and games." },
   { id: "food", title: "Food & drink", blurb: "Breakfast, the Honey Hole, the luncheon and dessert." },
-  { id: "gifts", title: "Gifts, awards & keepsakes", blurb: "What the ladies take home and how we crown the winners." },
-  { id: "plan", title: "Planning decisions", blurb: "Operational choices from the committee checklist. Final details need club approval." }
+  { id: "gifts", title: "Gifts, awards & keepsakes", blurb: "What the ladies take home and how we crown the winners." }
 ];
 
 window.CATEGORIES = [
@@ -178,15 +177,6 @@ window.CATEGORIES = [
     ["You're My Best Friend · Queen"], ["A Taste of Honey · Herb Alpert & the Tijuana Brass"],
     ["I'm Every Woman · Chaka Khan"], ["Respect · Aretha Franklin"], ["Walking on Sunshine · Katrina and the Waves"],
     ["Honey Bee · Gloria Gaynor"]
-  ]},
-
-  // ---------- Planning decisions (spreadsheet) ----------
-  { id: "welcomeops", ch: "plan", kind: "text", title: "Guest welcome & event operations", blurb: "", opts: [
-    ["Parking and bag-drop directions"], ["Welcome table and name tags"], ["Greeters and contest helpers"],
-    ["Welcome bags at check-in"], ["Weather delay and cancellation plan"]
-  ]},
-  { id: "followup", ch: "plan", kind: "text", title: "Post-event follow-up", blurb: "", opts: [
-    ["Thank visiting players, volunteers and staff"], ["Share results and photographs"], ["Reconcile costs and document improvements"]
   ]}
 ];
 
