@@ -2,8 +2,8 @@
 import { getStore } from "@netlify/blobs";
 import { GOLF } from "../../private/data.mjs";
 
-// Survey closes at the end of Friday, January 8, 2027 (Eastern time).
-const CLOSES = Date.parse("2027-01-09T05:00:00Z");
+// Survey closes at the end of Wednesday, December 23, 2026 (Eastern time).
+const CLOSES = Date.parse("2026-12-24T05:00:00Z");
 const CLUBS = ["JL", "FR", "AC", "WB", "JC", "MO", "MS", "PG", "BI", "HR"];
 const pick = (v, list) => (list.includes(v) ? v : "");
 const text = (v, n) => (typeof v === "string" ? v.trim().slice(0, n) : "");
