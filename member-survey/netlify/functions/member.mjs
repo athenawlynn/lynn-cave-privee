@@ -2,6 +2,8 @@
 import { getStore } from "@netlify/blobs";
 import { GOLF } from "../../private/data.mjs";
 
+// Survey closes at the end of Friday, January 8, 2027 (Eastern time).
+const CLOSES = Date.parse("2027-01-09T05:00:00Z");
 const CLUBS = ["JL", "FR", "AC", "WB", "JC", "MO", "MS", "PG", "BI"];
 const pick = (v, list) => (list.includes(v) ? v : "");
 const text = (v, n) => (typeof v === "string" ? v.trim().slice(0, n) : "");
@@ -37,6 +39,7 @@ export default async (req) => {
     return Response.json({ ok: true, existing: existing ? existing.answers : null }, { headers });
   }
   if (body.action === "save") {
+    if (Date.now() >= CLOSES) return Response.json({ ok: false, error: "closed" }, { status: 403 });
     const answers = clean(body.answers || {});
     if (!answers.first || !answers.last || !answers.home || !answers.ranks)
       return Response.json({ ok: false, error: "missing" }, { status: 400 });
