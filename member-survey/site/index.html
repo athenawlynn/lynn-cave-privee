@@ -162,10 +162,10 @@ footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bott
         <h2><span class="qnum">2</span>Will you play in our home invitational?<span class="req">Required</span></h2>
         <p class="hint">Eastpointe “Queen Bee Invitational - A Royal Affair on the Fairway” · Thursday, February 4, 2027 · 4-player scramble</p>
         <div class="choices" role="radiogroup" aria-label="Home invitational">
-          <label class="choice"><input type="radio" name="home" value="Yes"><span class="dot"></span><span>Yes, count me in</span></label>
-          <label class="choice"><input type="radio" name="home" value="Probably"><span class="dot"></span><span>Probably</span></label>
-          <label class="choice"><input type="radio" name="home" value="No"><span class="dot"></span><span>Not this year</span></label>
+          <label class="choice"><input type="radio" name="home" value="Yes"><span class="dot"></span><span>Yes, I plan to play</span></label>
+          <label class="choice"><input type="radio" name="home" value="No"><span class="dot"></span><span>No, not this year</span></label>
         </div>
+        <p class="hint" style="margin:0">Choosing "Yes" gives you preferred placement for away invitationals. Please choose "Yes" only if you plan to play.</p>
       </article>
 
       <article class="cat">
@@ -333,7 +333,7 @@ footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bott
   const CLUB = Object.fromEntries(CLUBS.map((c) => [c.id, c]));
   const DRIVE = ["Palm Beach Gardens only", "Up to Jupiter", "Up to Stuart and Palm City"];
   const ALT = { Yes: "Yes, any club within my drive time", Maybe: "Maybe, please check with me first", No: "No, only the clubs I ranked" };
-  const HOME = { Yes: "Yes", Probably: "Probably", No: "Not this year" };
+  const HOME = { Yes: "Yes, I plan to play", No: "No, not this year" };
 
   $("form").addEventListener("submit", async (e) => {
     e.preventDefault();

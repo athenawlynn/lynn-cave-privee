@@ -135,7 +135,6 @@ footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bott
         <p class="muted" style="font-size:13.5px;margin:8px 0 0">Admirals Cove and Jupiter use the numbers in Lynnie's club sheet. The rest are sample numbers until Derek confirms.</p>
       </div>
       <div style="display:grid;gap:14px;align-content:start">
-        <label class="opt" for="probPri"><input type="checkbox" id="probPri"><span><b>Count "Probably" as home-event priority</b><br><span class="muted">When on, members who answered "Probably" to the Queen Bee Invitational are placed in the first group with the "Yes" members. When off, only "Yes" members go first, and "Probably" members go next.</span></span></label>
         <label class="opt" for="noLeft"><input type="checkbox" id="noLeft"><span><b>Members skipping the home event get leftover spots only</b><br><span class="muted">When on, members who said "Not this year" to our home event aren't placed in the ranked rounds at all. They're only offered spots nobody else took. When off, they take part in every round, but after everyone else.</span></span></label>
         <div>
           <label for="code"><b>Draw code</b></label>
@@ -207,7 +206,7 @@ footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bott
       while (ranks.length < 3) { const c = pickW(r, pool.filter((p) => !ranks.includes(p.id)), (p) => p.pop); ranks.push(c.id); }
       out.push({
         name: `${f} ${LAST[(i * 7) % LAST.length]}.`,
-        home: pickW(r, ["Yes", "Probably", "No"], (h) => ({ Yes: 65, Probably: 20, No: 15 })[h]),
+        home: pickW(r, ["Yes", "No"], (h) => ({ Yes: 75, No: 25 })[h]),
         ranks, area,
         want: pickW(r, [1, 2, 3, 4], (n) => [30, 40, 20, 10][n - 1]),
         alt: pickW(r, ["Yes", "Maybe", "No"], (a) => ({ Yes: 50, Maybe: 25, No: 25 })[a])
@@ -227,10 +226,10 @@ footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bott
   /* ---------- the draw ---------- */
   function runDraw(code, opts) {
     const r = rng(hash(code));
-    const group = (m) => m.home === "Yes" || (m.home === "Probably" && opts.probPri) ? 0 : m.home === "Probably" ? 1 : 2;
+    const group = (m) => (m.home === "Yes" ? 0 : 1); // home-event players first
     // Random order within each priority group.
     const shuffled = MEMBERS.map((m) => ({ m, k: r() })).sort((a, b) => a.k - b.k).map((x) => x.m);
-    const order = [0, 1, 2].map((g) => shuffled.filter((m) => group(m) === g));
+    const order = [0, 1].map((g) => shuffled.filter((m) => group(m) === g));
     const drawNo = new Map(); order.flat().forEach((m, i) => drawNo.set(m, i + 1));
     const left = Object.fromEntries(CLUBS.map((c) => [c.id, c.spots]));
     const got = new Map(MEMBERS.map((m) => [m, []])); // [{club, how}]
@@ -239,7 +238,7 @@ footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bott
     const maxWant = Math.max(...MEMBERS.map((m) => m.want));
     for (let round = 1; round <= maxWant; round++) {
       // Snake order: reverse within each group on even rounds; groups keep their priority.
-      const rounds = order.map((g, gi) => (opts.noLeft && gi === 2 ? [] : round % 2 ? g : [...g].reverse()));
+      const rounds = order.map((g, gi) => (opts.noLeft && gi === 1 ? [] : round % 2 ? g : [...g].reverse()));
       for (const m of rounds.flat()) {
         if (got.get(m).length >= m.want || got.get(m).length >= round) continue;
         const mine = got.get(m).map((x) => x.club);
@@ -273,7 +272,7 @@ footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bott
 
   const ord = (n) => n + (["th", "st", "nd", "rd"][(n % 100 - 20) % 10] || ["th", "st", "nd", "rd"][n % 100] || "th");
   const tag = (how) => how === 1 ? '<span class="pill p1">1st</span>' : how === 2 ? '<span class="pill p2">2nd</span>' : typeof how === "number" ? `<span class="pill p3">${ord(how)}</span>` : how === "check" ? '<span class="pill pm">alternate · check first</span>' : '<span class="pill pa">alternate club</span>';
-  const homeTxt = (h) => h === "Yes" ? "Yes" : h === "Probably" ? "Probably" : "Not this year";
+  const homeTxt = (h) => h === "Yes" ? "Yes" : "Not this year";
   let last = null, filter = "all";
 
   function draw() {
@@ -281,7 +280,7 @@ footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bott
     document.querySelectorAll("[data-alts]").forEach((i) => (byId[i.dataset.alts].alts = Math.max(0, +i.value || 0)));
     const code = ($("code").value.trim() || "QB-2027").toUpperCase();
     $("code").value = code;
-    const res = runDraw(code, { probPri: $("probPri").checked, noLeft: $("noLeft").checked });
+    const res = runDraw(code, { noLeft: $("noLeft").checked });
     last = { res, code };
 
     const want = MEMBERS.reduce((a, m) => a + m.want, 0);
@@ -328,7 +327,7 @@ footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bott
   }
   $("filters").addEventListener("click", (e) => { const b = e.target.closest("[data-f]"); if (b) { filter = b.dataset.f; renderMembers(); } });
   $("run").addEventListener("click", draw);
-  ["probPri", "noLeft"].forEach((id) => $(id).addEventListener("change", draw));
+  ["noLeft"].forEach((id) => $(id).addEventListener("change", draw));
   $("spotRows").addEventListener("change", draw);
   $("code").addEventListener("change", draw);
 
