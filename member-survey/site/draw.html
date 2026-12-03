@@ -158,7 +158,7 @@ footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bott
 
   <article class="cat">
     <h2>By member</h2>
-    <p class="sub">What each member asked for and what she got. 1st, 2nd and 3rd show where the club was on her list.</p>
+    <p class="sub">What each member asked for and what she got. 1st, 2nd and so on show where the club was on her list.</p>
     <div class="filters" id="filters" role="group" aria-label="Filter members"></div>
     <div class="tablewrap"><table class="mt">
       <thead><tr><th class="num">Draw #</th><th>Member</th><th>Home event</th><th>Her choices</th><th class="num">Wants</th><th>Placed</th><th>Status</th></tr></thead>
@@ -271,7 +271,8 @@ footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bott
   $("code").value = "QB-2027";
   $("newCode").addEventListener("click", () => { $("code").value = newCode(); draw(); });
 
-  const tag = (how) => how === 1 ? '<span class="pill p1">1st</span>' : how === 2 ? '<span class="pill p2">2nd</span>' : how === 3 ? '<span class="pill p3">3rd</span>' : how === "check" ? '<span class="pill pm">alternate · check first</span>' : '<span class="pill pa">alternate club</span>';
+  const ord = (n) => n + (["th", "st", "nd", "rd"][(n % 100 - 20) % 10] || ["th", "st", "nd", "rd"][n % 100] || "th");
+  const tag = (how) => how === 1 ? '<span class="pill p1">1st</span>' : how === 2 ? '<span class="pill p2">2nd</span>' : typeof how === "number" ? `<span class="pill p3">${ord(how)}</span>` : how === "check" ? '<span class="pill pm">alternate · check first</span>' : '<span class="pill pa">alternate club</span>';
   const homeTxt = (h) => h === "Yes" ? "Yes" : h === "Probably" ? "Probably" : "Not this year";
   let last = null, filter = "all";
 
@@ -334,7 +335,7 @@ footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bott
   $("csv").addEventListener("click", () => {
     const { res, code } = last;
     const q = (x) => '"' + String(x ?? "").replace(/"/g, '""') + '"';
-    const how = (h) => h === 1 ? "1st choice" : h === 2 ? "2nd choice" : h === 3 ? "3rd choice" : h === "check" ? "Alternate club (check first)" : "Alternate club";
+    const how = (h) => typeof h === "number" ? ord(h) + " choice" : h === "check" ? "Alternate club (check first)" : "Alternate club";
     const rows = [["Draw code", code], [], ["Club", "Date", "Spots", "Playing", "How placed", "Alternates (in order)"]];
     CLUBS.forEach((c) => {
       const ros = res.roster[c.id], alts = res.alternates[c.id].slice(0, c.alts).map((m) => m.name);
@@ -342,8 +343,8 @@ footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bott
       for (let i = 0; i < n; i++) rows.push([i ? "" : c.name, i ? "" : c.date, i ? "" : c.spots, ros[i]?.m.name || "", ros[i] ? how(ros[i].how) : "", alts[i] || ""]);
       alts.slice(n).forEach((a) => rows.push(["", "", "", "", "", a]));
     });
-    rows.push([], ["Draw #", "Member", "Home event", "1st", "2nd", "3rd", "Wants", "Placed"]);
-    res.order.forEach((m) => rows.push([res.drawNo.get(m), m.name, homeTxt(m.home), ...m.ranks.map((id) => byId[id].name), m.want, res.got.get(m).map((x) => `${byId[x.club].name} (${how(x.how)})`).join("; ")]));
+    rows.push([], ["Draw #", "Member", "Home event", "Rankings, in order", "Wants", "Placed"]);
+    res.order.forEach((m) => rows.push([res.drawNo.get(m), m.name, homeTxt(m.home), m.ranks.map((id, i) => `${i + 1}. ${byId[id].name}`).join("; "), m.want, res.got.get(m).map((x) => `${byId[x.club].name} (${how(x.how)})`).join("; ")]));
     const blob = new Blob(["﻿" + rows.map((r) => r.map(q).join(",")).join("\r\n")], { type: "text/csv" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `invitational-draw-${code}.csv`;
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1500);

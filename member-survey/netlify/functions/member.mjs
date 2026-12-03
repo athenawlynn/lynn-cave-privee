@@ -14,7 +14,8 @@ function clean(a) {
     first: text(a.first, 40),
     last: text(a.last, 60),
     home: pick(a.home, ["Yes", "Probably", "No"]),
-    ranks: ranks.length === 3 && new Set(ranks).size === 3 && ranks.every(Boolean) ? ranks : null,
+    // Any number of clubs, 1 to all, in order of preference.
+    ranks: ranks.length >= 1 && ranks.length <= CLUBS.length && new Set(ranks).size === ranks.length && ranks.every(Boolean) ? ranks : null,
     count: pick(a.count, ["1", "2", "3", "4"]),
     drive: pick(a.drive, ["0", "1", "2"]),
     alt: pick(a.alt, ["Yes", "Maybe", "No"]),
