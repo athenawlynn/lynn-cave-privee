@@ -199,7 +199,7 @@ footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bott
         <div class="choices" role="radiogroup" aria-label="Drive time">
           <label class="choice"><input type="radio" name="drive" value="0"><span class="dot"></span><span>Palm Beach Gardens only <small>About 15 minutes · Frenchman's Reserve, PGA National, Ballen Isles</small></span></label>
           <label class="choice"><input type="radio" name="drive" value="1"><span class="dot"></span><span>Up to Jupiter <small>About 25 minutes · adds Jonathan's Landing, Admirals Cove, Jupiter Country Club</small></span></label>
-          <label class="choice"><input type="radio" name="drive" value="2"><span class="dot"></span><span>Up to Stuart and Palm City <small>About 45 minutes · adds Willoughby, Mariner Sands, Monarch</small></span></label>
+          <label class="choice"><input type="radio" name="drive" value="2"><span class="dot"></span><span>Up to Stuart and Palm City <small>About 45 minutes · adds Willoughby, Mariner Sands, Monarch, Harbour Ridge</small></span></label>
         </div>
       </article>
 
@@ -261,7 +261,8 @@ footer{text-align:center;padding-block:26px calc(26px + env(safe-area-inset-bott
     { id: "MO", club: "Monarch", town: "Palm City", q: "Monarch Country Club, Palm City, FL", date: "Tue, Feb 23", theme: "", time: "", cost: "" },
     { id: "MS", club: "Mariner Sands", town: "Stuart", q: "Mariner Sands Country Club, Stuart, FL", date: "Tue, Mar 2", theme: "Mama Tee-a", icon: "🪩", time: "11:30 lunch · 1:00 shotgun", cost: "" },
     { id: "PG", club: "PGA National", town: "Palm Beach Gardens", q: "PGA National Resort, Palm Beach Gardens, FL", date: "Thu, Mar 18", theme: "Let's Get Physical", icon: "🤸‍♀️", time: "12:30 registration · 1:30 start", cost: "$140" },
-    { id: "BI", club: "Ballen Isles", town: "Palm Beach Gardens", q: "BallenIsles Country Club, Palm Beach Gardens, FL", date: "Thu, Apr 8", theme: "", time: "Breakfast 8:00 · 9:00 start", cost: "" }
+    { id: "BI", club: "Ballen Isles", town: "Palm Beach Gardens", q: "BallenIsles Country Club, Palm Beach Gardens, FL", date: "Thu, Apr 8", theme: "", time: "Breakfast 8:00 · 9:00 start", cost: "" },
+    { id: "HR", club: "Harbour Ridge Yacht & Country Club", town: "Palm City", q: "Harbour Ridge Yacht & Country Club, Palm City, FL", date: "Date to come", theme: "", time: "", cost: "" }
   ];
   const ORIGIN = "Eastpointe Country Club, Palm Beach Gardens, FL";
   const mapUrl = (c) => "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(ORIGIN) + "&destination=" + encodeURIComponent(c.q) + "&travelmode=driving";
